@@ -23,6 +23,31 @@ cp server/.env.example server/.env
 cp client/.env.example client/.env   # optional in development
 ```
 
+## Running with Docker
+
+Requires Docker Desktop (or Docker Engine with the Compose plugin).
+
+```bash
+docker compose up -d --build     # build and start both containers
+# open http://localhost:8080
+docker compose logs -f server    # follow API logs (contact submissions appear here)
+docker compose down              # stop and remove the containers
+```
+
+How it fits together:
+
+```
+browser ──► client container (nginx, port 8080)
+              ├─ serves the built React site, falls back to index.html for app routes
+              └─ /api/* ──► server container (Express, port 5000, internal only)
+```
+
+- The API is not published to the host; it's reachable only through nginx, so the site and API share one origin and need no CORS setup.
+- Both containers run as non-root users. The server's filesystem is read-only, and both have health checks. The client waits for the server to be healthy before starting.
+- nginx gzips responses, caches hashed `/assets/` for a year, and adds basic security headers.
+- Optional overrides go in a root `.env` (see `.env.example`): `CLIENT_PORT`, `VITE_API_URL`, `CLIENT_ORIGIN`, `FORM_RATE_LIMIT`. Rebuild after changing `VITE_API_URL`, because it is baked in at build time.
+- Contact and newsletter data is still held in memory, so it is lost whenever the server container restarts or is recreated.
+
 ## Running in development
 
 Use two terminals:
