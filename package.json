@@ -1,0 +1,12 @@
+{
+  "name": "insiderai",
+  "private": true,
+  "description": "InsiderAI website: React client and Express API as separate apps.",
+  "scripts": {
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "start:server": "npm --prefix server start"
+  }
+}

@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', 'Geist Variable', system-ui, sans-serif;
+  --font-sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-bg: #000000;
+  --color-surface: #0e0e12;
+  --color-raised: #16161c;
+  --color-line: #24242c;
+  --color-line-strong: #383843;
+  --color-fg: #ededf2;
+  --color-muted: #a1a1ae;
+  --color-subtle: #8a8a96;
+
+  /* One identity colour per pillar. Used to encode which pillar content belongs to. */
+  --color-research: #9b7bff;
+  --color-consultancy: #4d8bff;
+  --color-saas: #bdf23c;
+  --color-content: #ff7ab8;
+
+  --color-success: #5ee6a0;
+  --color-danger: #ff6b6b;
+
+  /* Type scale: perfect fourth (1.333) from 16px, fluid at display sizes */
+  --text-display: clamp(2.625rem, 1.5rem + 4.9vw, 5.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+  --text-h1: clamp(2.375rem, 1.7rem + 3vw, 4.25rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h2: clamp(1.875rem, 1.45rem + 1.9vw, 3.15rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.775rem);
+  --text-h3--line-height: 1.18;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lede: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lede--line-height: 1.6;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-research) 55%, transparent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a, button, [role='tab'], select, summary {
+    cursor: pointer;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+}
+
+/* ---------- Components that are easier as classes ---------- */
+@layer components {
+  /* Vercel-style frame: hairline edges on the content column */
+  .frame {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 76rem;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    .frame {
+      padding-inline: 2.5rem;
+      border-inline: 1px solid var(--color-line);
+    }
+  }
+
+  .prose-article p,
+  .prose-article li {
+    color: color-mix(in oklab, var(--color-fg) 86%, var(--color-muted));
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .prose-article > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .prose-article h2 {
+    margin-top: 2.75rem;
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--text-h3--letter-spacing);
+  }
+
+  .prose-article ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .prose-article li + li {
+    margin-top: 0.5rem;
+  }
+
+  .prose-article li::marker {
+    color: var(--color-subtle);
+  }
+
+  .prose-article blockquote {
+    margin-block: 2.5rem;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--accent, var(--color-research));
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--color-fg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
